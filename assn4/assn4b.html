@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Div Creation</title>
+  <style>
+    .box {
+      width: 200px;
+      height: 100px;
+      background-color: lightblue;
+      margin: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      border: 1px solid #333;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="createDiv()">Create Div</button>
+  <div id="container"></div>
+
+  <script>
+    let count = 1;
+
+    function createDiv() {
+      const container = document.getElementById('container');
+
+      const newDiv = document.createElement('div');
+      newDiv.classList.add('box');
+      newDiv.textContent = 'Div ' + count;
+
+      container.appendChild(newDiv);
+      count++;
+    }
+  </script>
+</body>
+</html>

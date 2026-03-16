@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exercise 2 - Calculator</title>
+</head>
+<body>
+
+  <h2>Calculator</h2>
+  <input type="number" id="num1" placeholder="Number 1" />
+  <select id="operator">
+    <option value="add">Add (+)</option>
+    <option value="subtract">Subtract (-)</option>
+    <option value="multiply">Multiply (*)</option>
+    <option value="divide">Divide (/)</option>
+  </select>
+  <input type="number" id="num2" placeholder="Number 2" />
+  <br /><br />
+  <button onclick="calculate()">Calculate</button>
+  <p id="result"></p>
+
+  <script>
+    function calculate() {
+      var a = parseFloat(document.getElementById("num1").value);
+      var b = parseFloat(document.getElementById("num2").value);
+      var op = document.getElementById("operator").value;
+      var answer;
+
+      switch (op) {
+        case "add":
+          answer = a + b;
+          break;
+        case "subtract":
+          answer = a - b;
+          break;
+        case "multiply":
+          answer = a * b;
+          break;
+        case "divide":
+          if (b == 0) {
+            document.getElementById("result").innerHTML = "Cannot divide by zero!";
+            return;
+          }
+          answer = a / b;
+          break;
+      }
+
+      document.getElementById("result").innerHTML = "Answer: " + answer;
+    }
+  </script>
+
+</body>
+</html>

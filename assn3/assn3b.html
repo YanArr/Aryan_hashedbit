@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exercise 3 - Splice</title>
+</head>
+<body>
+
+  <h2>Change INDIA to INDONESIA using splice</h2>
+  <button onclick="changeWord()">Convert</button>
+
+  <p><b>Original:</b> INDIA</p>
+  <p><b>Output:</b></p>
+  <p id="result"></p>
+
+  <script>
+    function changeWord() {
+      var string = "INDIA";
+
+      // Step 1: Convert string to array of letters
+      var arr = string.split("");
+      // arr = ['I', 'N', 'D', 'I', 'A']
+
+      // Step 2: At index 2, remove 1 item (D), and insert O, N, E, S, I, A, D
+      // so it becomes I, N, D, O, N, E, S, I, A
+      arr.splice(3, 1, "O", "N", "E", "S", "I");
+      // This removes the second 'I' at index 3
+      // and inserts ONESIAN in its place
+
+      // Step 3: Join back to string
+      var output = arr.join("");
+
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+
+</body>
+</html>

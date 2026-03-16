@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exercise 1 - Even Numbers</title>
+</head>
+<body>
+
+  <h2>Even Numbers from 1 to 100</h2>
+  <button onclick="showEvenNumbers()">Show Even Numbers</button>
+  <p id="result"></p>
+
+  <script>
+    function showEvenNumbers() {
+      var evenNumbers = [];
+
+      for (var i = 1; i <= 100; i++) {
+        if (i % 2 == 0) {
+          evenNumbers.push(i);
+        }
+      }
+
+      document.getElementById("result").innerHTML = evenNumbers.join(", ");
+    }
+  </script>
+
+</body>
+</html>

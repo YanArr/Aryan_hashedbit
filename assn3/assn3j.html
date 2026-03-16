@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Average</title>
+</head>
+<body>
+
+  <button onclick="calcAverage()">Calculate</button>
+
+  <p id="result"></p>
+
+  <script>
+    const students = [
+      { name: "student1", subject1: 44, subject2: 56, subject3: 87, subject4: 97, subject5: 37 },
+      { name: "student2", subject1: 44, subject2: 56, subject3: 87, subject4: 97, subject5: 37 },
+      { name: "student3", subject1: 44, subject2: 56, subject3: 87, subject4: 97, subject5: 37 }
+    ];
+
+    function calcAverage() {
+      const output = students.map(function(student) {
+
+        // get only the score values (ignore the name key)
+        const scores = Object.values(student).filter(function(val) {
+          return typeof val === "number";
+        });
+
+        const total   = scores.reduce(function(sum, num) { return sum + num; }, 0);
+        const average = total / scores.length;
+
+        return { name: student.name, average: average };
+      });
+
+      document.getElementById("result").innerText = JSON.stringify(output, null, 2);
+    }
+  </script>
+
+</body>
+</html>

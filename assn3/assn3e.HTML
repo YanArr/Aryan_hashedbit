@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Filter Numbers</title>
+</head>
+<body>
+
+  <p>Input: [1, 2, 3, 9, 10, 7, 5, 4, 3]</p>
+  <button onclick="filterNumbers()">Filter</button>
+
+  <p id="result"></p>
+
+  <script>
+    function filterNumbers() {
+      let inputArr = [1, 2, 3, 9, 10, 7, 5, 4, 3];
+
+      let answer = inputArr.filter(function(num) {
+        return num > 5;
+      });
+
+      document.getElementById("result").innerText = "Answer: " + answer;
+    }
+  </script>
+
+</body>
+</html>

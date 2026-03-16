@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vowel & Consonant Counter</title>
+</head>
+<body>
+
+  <input type="text" id="strInput" placeholder="Enter min 20 characters">
+  <button onclick="countAll()">Count</button>
+
+  <p id="vowels"></p>
+  <p id="consonants"></p>
+
+  <script>
+    function countVowelsConsonants(str) {
+      let vowels     = "aeiouAEIOU";
+      let vCount     = 0;
+      let cCount     = 0;
+
+      for (let i = 0; i < str.length; i++) {
+        let char = str[i];
+
+        if (char === " ") continue;  // skip spaces
+
+        if (vowels.includes(char)) {
+          vCount++;
+        } else {
+          cCount++;
+        }
+      }
+
+      return { vCount, cCount };
+    }
+
+    function countAll() {
+      let str = document.getElementById("strInput").value;
+
+      if (str.length < 20) {
+        document.getElementById("vowels").innerText = "Please enter at least 20 characters!";
+        document.getElementById("consonants").innerText = "";
+        return;
+      }
+
+      let result = countVowelsConsonants(str);
+
+      document.getElementById("vowels").innerText     = "Vowels: "     + result.vCount;
+      document.getElementById("consonants").innerText = "Consonants: " + result.cCount;
+    }
+  </script>
+
+</body>
+</html>
+```

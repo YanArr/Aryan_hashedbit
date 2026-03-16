@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exercise 3 - Find Tax</title>
+</head>
+<body>
+
+  <h2>Find Tax on Salary</h2>
+  <input type="number" id="salary" placeholder="Enter Salary" />
+  <br /><br />
+  <button onclick="showTax()">Calculate Tax</button>
+  <p id="result"></p>
+
+  <script>
+    function findTax(salary) {
+      var taxRate;
+
+      switch (true) {
+        case (salary > 0 && salary <= 500000):
+          taxRate = 0;
+          break;
+        case (salary > 500000 && salary <= 1000000):
+          taxRate = 10;
+          break;
+        case (salary > 1000000 && salary <= 1500000):
+          taxRate = 20;
+          break;
+        case (salary > 1500000):
+          taxRate = 30;
+          break;
+        default:
+          taxRate = 0;
+      }
+
+      var taxAmount = (taxRate / 100) * salary;
+      return taxAmount;
+    }
+
+    function showTax() {
+      var salary = parseFloat(document.getElementById("salary").value);
+
+      if (isNaN(salary) || salary < 0) {
+        document.getElementById("result").innerHTML = "Please enter a valid salary!";
+        return;
+      }
+
+      var tax = findTax(salary);
+      document.getElementById("result").innerHTML = "Salary: " + salary + " | Tax Amount: " + tax;
+    }
+  </script>
+
+</body>
+</html>

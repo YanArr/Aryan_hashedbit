@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reverse String</title>
+</head>
+<body>
+
+  <input type="text" id="strInput" placeholder="Enter a string">
+  <button onclick="showResult()">Reverse</button>
+
+  <p id="result"></p>
+
+  <script>
+    function reverseString(str) {
+      return str.split("").reverse().join("");
+    }
+
+    function showResult() {
+      let str = document.getElementById("strInput").value;
+      document.getElementById("result").innerText = "Answer: " + reverseString(str);
+    }
+  </script>
+
+</body>
+</html>
+```
+
+**How it works step by step:**
+```
+"hello"
+  ↓ .split("")  → ["h","e","l","l","o"]
+  ↓ .reverse()  → ["o","l","l","e","h"]
+  ↓ .join("")   → "olleh" ✅

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>JS Assignment</title>
+    <style>
+      body {
+        background: #1e1e1e;
+        color: #00ff99;
+        font-family: "Courier New", monospace;
+        padding: 30px;
+      }
+      h1 {
+        color: #ffffff;
+        border-bottom: 2px solid #00ff99;
+        padding-bottom: 10px;
+      }
+      .output-box {
+        background: #2d2d2d;
+        border-left: 4px solid #00ff99;
+        padding: 14px 20px;
+        margin: 12px 0;
+        border-radius: 6px;
+      }
+      .label {
+        color: #888;
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      .value {
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📋 JS Assignment Output</h1>
+    <div id="output"></div>
+
+    <script>
+      // Helper to display output on page
+      const container = document.getElementById("output");
+
+      function display(label, value) {
+        container.innerHTML += `
+          <div class="output-box">
+            <div class="label">${label}</div>
+            <div class="value">${JSON.stringify(value)}</div>
+          </div>`;
+      }
+
+      // ======================================
+      // 1. Variable Declarations
+      // ======================================
+      var x = 10;
+      let y = 20;
+      const z = 30;
+      display("Program 1 — var, let, const", [x, y, z]);
+
+      // ======================================
+      // 2. Array of Fruits & Return Second Fruit
+      // ======================================
+      const fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes"];
+      function getSecondFruit() { return fruits[1]; }
+      display("Program 2 — Second Fruit", getSecondFruit());
+
+      // ======================================
+      // 3. Add & Remove using push() and pop()
+      // ======================================
+      function modifyArray(arr) {
+        arr.push("New Item");
+        arr.pop();
+        return arr;
+      }
+      display("Program 3 — push() & pop()", modifyArray(["A", "B", "C"]));
+
+      // ======================================
+      // 4. Square Numbers using map()
+      // ======================================
+      const numbers = [1, 2, 3, 4, 5];
+      function squareNumbers(arr) { return arr.map(num => num * num); }
+      display("Program 4 — Square with map()", squareNumbers(numbers));
+
+      // ======================================
+      // 5. Filter Odd Numbers
+      // ======================================
+      function getOddNumbers(arr) { return arr.filter(num => num % 2 !== 0); }
+      display("Program 5 — Filter Odd Numbers", getOddNumbers([1, 2, 3, 4, 5, 6]));
+
+      // ======================================
+      // 6. Object & Greeting Message
+      // ======================================
+      const person = { name: "Atharva", age: 21, occupation: "Computer Engineering Student" };
+      function greetPerson(obj) {
+        return `Hello, my name is ${obj.name}. I am ${obj.age} years old and I am a ${obj.occupation}.`;
+      }
+      display("Program 6 — Greeting", greetPerson(person));
+
+      // ======================================
+      // 7. Calculate Area of Rectangle
+      // ======================================
+      function calculateArea(rectangle) { return rectangle.width * rectangle.height; }
+      display("Program 7 — Rectangle Area", calculateArea({ width: 10, height: 5 }));
+
+      // ======================================
+      // 8. Get Object Keys
+      // ======================================
+      function getObjectKeys(obj) { return Object.keys(obj); }
+      display("Program 8 — Object Keys", getObjectKeys({ name: "John", age: 25, city: "Mumbai" }));
+
+      // ======================================
+      // 9. Merge Two Objects
+      // ======================================
+      function mergeObjects(obj1, obj2) { return Object.assign({}, obj1, obj2); }
+      display("Program 9 — Merged Object", mergeObjects({ a: 1, b: 2 }, { c: 3, d: 4 }));
+
+      // ======================================
+      // 10. Sum using reduce()
+      // ======================================
+      function sumArray(arr) { return arr.reduce((total, num) => total + num, 0); }
+      display("Program 10 — Sum with reduce()", sumArray([10, 20, 30, 40]));
+    </script>
+  </body>
+</html>

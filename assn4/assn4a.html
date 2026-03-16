@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Dark Theme Toggle</title>
+  <style>
+    body {
+      background-color: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    body.dark {
+      background-color: #121212;
+      color: white;
+    }
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello World</h1>
+  <p>This is a paragraph.</p>
+  <button id="toggleBtn" onclick="toggleTheme()">Switch to Dark Theme</button>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const btn = document.getElementById('toggleBtn');
+
+      body.classList.toggle('dark');
+
+      if (body.classList.contains('dark')) {
+        btn.textContent = 'Switch to Light Theme';
+      } else {
+        btn.textContent = 'Switch to Dark Theme';
+      }
+    }
+  </script>
+</body>
+</html>

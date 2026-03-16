@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Word Corrector</title>
+</head>
+<body>
+
+  <input type="text" id="sentence" placeholder="Enter sentence">
+  <input type="text" id="wrong" placeholder="Wrong word">
+  <input type="text" id="correct" placeholder="Correct word">
+  <button onclick="fix()">Fix</button>
+
+  <p id="result"></p>
+
+  <script>
+    function correctfn(sentence, wrong, correct) {
+      return sentence.replace(wrong, correct);
+    }
+
+    function fix() {
+      let sentence = document.getElementById("sentence").value;
+      let wrong    = document.getElementById("wrong").value;
+      let correct  = document.getElementById("correct").value;
+
+      let result = correctfn(sentence, wrong, correct);
+
+      document.getElementById("result").innerText = result;
+    }
+  </script>
+
+</body>
+</html>

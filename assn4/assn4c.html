@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Hide Show Para</title>
+  <style>
+    p {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <p id="myPara">This is the paragraph that can be hidden or shown.</p>
+  <button onclick="togglePara()">Hide</button>
+
+  <script>
+    function togglePara() {
+      const para = document.getElementById('myPara');
+      const btn = document.querySelector('button');
+
+      if (para.style.display === 'none') {
+        para.style.display = 'block';
+        btn.textContent = 'Hide';
+      } else {
+        para.style.display = 'none';
+        btn.textContent = 'Show';
+      }
+    }
+  </script>
+</body>
+</html>

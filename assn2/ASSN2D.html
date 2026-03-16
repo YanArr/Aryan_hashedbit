@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exercise 4 - Sum of Products</title>
+</head>
+<body>
+
+  <h2>Sum of Products of Digits</h2>
+  <input type="number" id="n1" placeholder="Number 1" />
+  <input type="number" id="n2" placeholder="Number 2" />
+  <br /><br />
+  <button onclick="showSumOfProducts()">Calculate</button>
+  <p id="result"></p>
+
+  <script>
+    function sumOfProducts(n1, n2) {
+      var str1 = String(n1);
+      var str2 = String(n2);
+
+      while (str1.length < str2.length) {
+        str1 = "0" + str1;
+      }
+      while (str2.length < str1.length) {
+        str2 = "0" + str2;
+      }
+
+      var total = 0;
+
+      for (var i = 0; i < str1.length; i++) {
+        var digit1 = parseInt(str1[i]);
+        var digit2 = parseInt(str2[i]);
+        total = total + (digit1 * digit2);
+      }
+
+      return total;
+    }
+
+    function showSumOfProducts() {
+      var n1 = parseInt(document.getElementById("n1").value);
+      var n2 = parseInt(document.getElementById("n2").value);
+
+      if (isNaN(n1) || isNaN(n2)) {
+        document.getElementById("result").innerHTML = "Please enter both numbers!";
+        return;
+      }
+
+      var result = sumOfProducts(n1, n2);
+      document.getElementById("result").innerHTML = "Sum of products of digits: " + result;
+    }
+  </script>
+
+</body>
+</html>

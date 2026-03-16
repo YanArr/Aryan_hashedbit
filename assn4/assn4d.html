@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Dynamic CSS</title>
+  <style>
+    #myBox {
+      width: 200px;
+      height: 200px;
+      background-color: lightgray;
+      margin: 20px 0;
+      transition: all 0.3s ease;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="myBox"></div>
+
+  <button onclick="changeColor()">Change Color</button>
+  <button onclick="changeSize()">Change Size</button>
+  <button onclick="changeBorder()">Add Border</button>
+  <button onclick="resetStyles()">Reset</button>
+
+  <script>
+    function changeColor() {
+      const box = document.getElementById('myBox');
+      box.style.backgroundColor = 'coral';
+    }
+
+    function changeSize() {
+      const box = document.getElementById('myBox');
+      box.style.width = '300px';
+      box.style.height = '300px';
+    }
+
+    function changeBorder() {
+      const box = document.getElementById('myBox');
+      box.style.border = '5px solid navy';
+      box.style.borderRadius = '10px';
+    }
+
+    function resetStyles() {
+      const box = document.getElementById('myBox');
+      box.style.backgroundColor = 'lightgray';
+      box.style.width = '200px';
+      box.style.height = '200px';
+      box.style.border = 'none';
+      box.style.borderRadius = '0';
+    }
+  </script>
+</body>
+</html>

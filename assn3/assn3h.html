@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Word Counter</title>
+</head>
+<body>
+
+  <textarea id="para" rows="5" cols="40" placeholder="Enter a paragraph"></textarea>
+  <br>
+  <button onclick="countWords()">Count</button>
+
+  <p id="result"></p>
+
+  <script>
+    function wordCount(para) {
+      let words = para.trim().split(" ");
+      return words.length;
+    }
+
+    function countWords() {
+      let para = document.getElementById("para").value;
+      let count = wordCount(para);
+      document.getElementById("result").innerText = "Word Count: " + count;
+    }
+  </script>
+
+</body>
+</html>
+```
+
+**How it works:**
+```
+"Hello my name is Ram"
+        ↓  .trim()     → removes extra spaces
+        ↓  .split(" ") → ["Hello", "my", "name", "is", "Ram"]
+        ↓  .length     → 5 ✅

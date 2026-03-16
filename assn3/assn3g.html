@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Digit Sum</title>
+</head>
+<body>
+
+  <input type="number" id="numInput" placeholder="Enter a number">
+  <button onclick="showResult()">Find</button>
+
+  <p id="result"></p>
+
+  <script>
+    function digitSum(num) {
+      while (num >= 10) {
+        let digits = String(num).split("");
+        num = digits.reduce(function(sum, d) {
+          return sum + Number(d);
+        }, 0);
+      }
+      return num;
+    }
+
+    function showResult() {
+      let num = Number(document.getElementById("numInput").value);
+      document.getElementById("result").innerText = "Answer: " + digitSum(num);
+    }
+  </script>
+
+</body>
+</html>
+```
+
+**Example - how it works step by step:**
+```
+Input: 9875
+9 + 8 + 7 + 5 = 29
+2 + 9 = 11
+1 + 1 = 2  ✅ single digit!

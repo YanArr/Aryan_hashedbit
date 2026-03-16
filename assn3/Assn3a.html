@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exercise 1 - Filter States</title>
+</head>
+<body>
+
+  <h2>Indian States - Remove Names Starting With Vowels</h2>
+  <button onclick="filterStates()">Filter States</button>
+
+  <p><b>Original List:</b></p>
+  <p id="original"></p>
+
+  <p><b>Filtered List (no vowel starts):</b></p>
+  <p id="filtered"></p>
+
+  <script>
+    var states = [
+      "Andhra Pradesh",
+      "Arunachal Pradesh",
+      "Assam",
+      "Bihar",
+      "Chhattisgarh",
+      "Goa",
+      "Gujarat",
+      "Haryana",
+      "Himachal Pradesh",
+      "Jharkhand",
+      "Karnataka",
+      "Kerala",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Manipur",
+      "Meghalaya",
+      "Mizoram",
+      "Nagaland",
+      "Odisha",
+      "Punjab",
+      "Rajasthan",
+      "Sikkim",
+      "Tamil Nadu",
+      "Telangana",
+      "Tripura",
+      "Uttar Pradesh",
+      "Uttarakhand",
+      "West Bengal"
+    ];
+
+    function filterStates() {
+      document.getElementById("original").innerHTML = states.join(", ");
+
+      var vowels = ["A", "E", "I", "O", "U"];
+
+      var filtered = states.filter(function(state) {
+        return vowels.indexOf(state[0]) == -1;
+      });
+
+      document.getElementById("filtered").innerHTML = filtered.join(", ");
+    }
+  </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exercise 2 - Reverse Words</title>
+</head>
+<body>
+
+  <h2>Reverse the Words in a Sentence</h2>
+  <button onclick="reverseWords()">Reverse Words</button>
+
+  <p><b>Original:</b> I love my India</p>
+  <p><b>Output:</b></p>
+  <p id="result"></p>
+
+  <script>
+    function reverseWords() {
+      var str = "I love my India";
+
+      // Step 1: Split the sentence into words
+      var wordsArray = str.split(" ");
+
+      // Step 2: Reverse the array
+      var reversedArray = wordsArray.reverse();
+
+      // Step 3: Join back into a sentence
+      var output = reversedArray.join(" ");
+
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+
+</body>
+</html>
+
+
